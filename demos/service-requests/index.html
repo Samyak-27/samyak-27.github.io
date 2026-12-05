@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Service Request Portal demo | Samyak Shirbhate</title>
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./portal.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          Service Request Portal
+        </a>
+        <a class="back-link" href="../../index.html#work-samples">Back to portfolio</a>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="page-heading" aria-labelledby="page-title">
+        <div>
+          <h1 id="page-title">Service requests</h1>
+          <p>Try the workflow with three fictional requests, or create your own. Changes stay in this browser.</p>
+        </div>
+        <button class="primary" id="new-request" type="button">New request</button>
+      </section>
+      <noscript><p>Enable JavaScript to use the request demo.</p></noscript>
+
+      <dl class="summary" aria-label="Request summary">
+        <div><dt>Total requests</dt><dd id="count-all">0</dd></div>
+        <div><dt>Open</dt><dd id="count-open">0</dd></div>
+        <div><dt>In progress</dt><dd id="count-active">0</dd></div>
+        <div><dt>Resolved</dt><dd id="count-resolved">0</dd></div>
+      </dl>
+
+      <section class="tracker" aria-labelledby="tracker-title">
+        <div class="tracker-toolbar">
+          <h2 id="tracker-title">Request tracker</h2>
+          <div class="filters">
+            <label>Search <input id="search" type="search" placeholder="Title, equipment, or ID"></label>
+            <label>Status <select id="status-filter"><option value="">All statuses</option></select></label>
+          </div>
+        </div>
+        <p class="notification" id="notification" role="status"></p>
+        <div class="empty-state" id="empty-state" hidden></div>
+        <ul class="request-list" id="request-list"></ul>
+      </section>
+    </main>
+    <footer class="shell demo-credit">
+      <p>Built by Samyak Shirbhate. <a href="https://github.com/Samyak-27/service-request-portal-template">View the starter source</a>.</p>
+    </footer>
+
+    <dialog id="request-dialog" aria-labelledby="dialog-title">
+      <form id="request-form">
+        <header class="dialog-heading">
+          <div>
+            <p class="request-id" id="request-id"></p>
+            <h2 id="dialog-title">New request</h2>
+          </div>
+          <button class="secondary" id="close-dialog" type="button">Close</button>
+        </header>
+        <div class="form-grid">
+          <label class="wide">Issue summary <input name="title" maxlength="120" required autofocus></label>
+          <label>Equipment <input name="equipmentName" maxlength="100" required></label>
+          <label>Asset tag <input name="assetTag" maxlength="80"></label>
+          <label class="wide">Location <input name="location" maxlength="100" required></label>
+          <label>Issue type <select name="category"></select></label>
+          <label>Priority <select name="priority"></select></label>
+          <label class="wide">Issue details <textarea name="description" rows="4" maxlength="2000" required></textarea></label>
+          <label id="status-field">Status <select name="status"></select></label>
+          <label>Assignee <input name="assignedTo" maxlength="100"></label>
+          <label class="wide" id="resolution-field">Work summary <textarea name="resolutionNotes" rows="3" maxlength="2000"></textarea></label>
+        </div>
+        <p class="notification error" id="form-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="secondary" id="cancel-dialog" type="button">Cancel</button>
+          <button class="primary" id="save-request" type="submit">Create request</button>
+        </div>
+        <section class="activity" id="activity" aria-labelledby="activity-title" hidden>
+          <h3 id="activity-title">Activity</h3>
+          <p id="resolution-date"></p>
+          <ul id="activity-list"></ul>
+        </section>
+      </form>
+    </dialog>
+
+    <template id="request-row">
+      <li>
+        <button class="request-row" type="button">
+          <span class="request-main">
+            <span class="request-id"></span>
+            <span class="request-title"></span>
+            <span class="request-meta"></span>
+          </span>
+          <span class="request-labels">
+            <span class="chip status-chip"></span>
+            <span class="chip priority-chip"></span>
+          </span>
+        </button>
+      </li>
+    </template>
+  </body>
+</html>

@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Restoring research computing and data acquisition configurations for two Heavy Vehicle Simulators at the UC Pavement Research Center.">
+  <meta name="description" content="How I restored and checked the Windows and data acquisition setup supporting two Heavy Vehicle Simulators at the UC Pavement Research Center.">
   <title>Heavy Vehicle Simulator research systems | Samyak Shirbhate</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css">
-  <script src="../site.js" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=20261205">
+  <script src="../site.js?v=20261205" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -30,12 +30,12 @@
         <a class="case-back" href="../index.html#work">All projects</a>
         <p class="eyebrow">Research instrumentation</p>
         <h1>Heavy Vehicle Simulator research systems</h1>
-        <p>I restored and verified research computing and data acquisition configurations that support two Heavy Vehicle Simulators at the UC Pavement Research Center.</p>
+        <p>I restored the Windows and data acquisition setup for two Heavy Vehicle Simulators at the UC Pavement Research Center and checked that the research software could read from the instruments.</p>
         <a class="text-link case-jump" href="#acquisition-path">Explore the measurement path</a>
       </header>
       <figure class="case-visual wrap">
         <img src="../assets/work-hvs.webp" alt="The test wheel and laser profiler on a Dynatest Mark VI Heavy Vehicle Simulator" width="1185" height="890" fetchpriority="high" decoding="async">
-        <figcaption>Reference photo of the Virginia HVS wheel carriage. <a href="https://doi.org/10.3390/ma16247611">Tong et al. (2023), Fig. 1b</a>, cropped, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+        <figcaption>The test wheel and laser profiler on a Virginia research simulator. <a href="https://doi.org/10.3390/ma16247611">Tong et al. (2023), Fig. 1b</a>, cropped, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
       </figure>
       <div class="case-body wrap">
         <dl class="case-facts">
@@ -54,33 +54,32 @@
         </dl>
         <div class="case-copy">
           <section class="case-section">
-            <h2>How the simulator supports pavement research</h2>
-            <p>A Heavy Vehicle Simulator applies repeated, controlled wheel loads to a full-scale pavement section. That accelerates the loading researchers need to study how pavements respond to heavy traffic. The research workstations connect legacy software and sensor instrumentation so the team can collect measurements during those tests.</p>
+            <h2>What the simulator does</h2>
+            <p>A Heavy Vehicle Simulator rolls a loaded wheel over the same stretch of pavement to study how it responds to repeated heavy traffic. My work was on the computers and sensors that capture the pavement’s response during each test.</p>
             <div class="case-links">
               <a href="https://ucprc.ucdavis.edu/pdf/HVS%20Facts%20at%20a%20glance.pdf">Read UCPRC’s Heavy Vehicle Simulator overview</a>
             </div>
             <figure class="case-inline-figure">
               <img src="../assets/work-hvs-overview.webp" alt="Side view of the long Dynatest pavement-loading machine and its covered test lane" width="1440" height="581" loading="lazy" decoding="async">
-              <figcaption>Reference photo of the full Virginia HVS. <a href="https://doi.org/10.3390/ma16247611">Tong et al. (2023), Fig. 1a</a>, cropped, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+              <figcaption>A side view of the Virginia simulator and its covered test lane. <a href="https://doi.org/10.3390/ma16247611">Tong et al. (2023), Fig. 1a</a>, cropped, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
             </figure>
           </section>
           <section class="case-section">
-            <h2>Restoring the acquisition environment</h2>
-            <p>I recovered Windows and NI CompactDAQ configurations supporting two simulators. On the Windows side, I diagnosed services and NI Configuration Manager issues that affected acquisition. On the instrument side, I restored NI MAX settings and cDAQ communication, then checked that sensors mapped to the intended acquisition channels.</p>
-            <p>I verified that the restored research applications and instrumentation could exchange data for continued testing.</p>
+            <h2>Getting the readings back</h2>
+            <p>I checked the Windows services and NI Configuration Manager, restored communication with the CompactDAQ hardware, and checked the sensor assignments in NI MAX. I finished by verifying that the research software and instrumentation could exchange data again.</p>
           </section>
           <section class="case-section">
-            <h2>Diagnosing control and communication faults</h2>
-            <p>I used PowerShell process inspection, logs, and configuration comparisons to investigate legacy control software. That work surfaced overlapping startup processes and mismatched machine parameters. I also tested USB and serial instrument connectivity independently to narrow down where communication was breaking.</p>
+            <h2>Tracing control software faults</h2>
+            <p>In a separate investigation, I used PowerShell and startup logs to see what the control software was doing during initialization. I found overlapping processes and differences in the machine settings, both of which gave me specific leads to follow. I also used an instrument utility to check for a live reading over the device connection.</p>
           </section>
           <section class="case-section acquisition-section" id="acquisition-path" aria-labelledby="acquisition-title">
             <h2 id="acquisition-title">From sensor to test record</h2>
-            <p>Open each stage to see what I checked along the measurement path.</p>
+            <p>Open a step to see how I checked the instrument connection, the channel setup, or the research software.</p>
             <ol class="acquisition-steps">
-              <li><details open><summary>Instrument and connection</summary><p>I used independent USB and serial checks to see whether the instrument could communicate before testing it through the legacy application.</p></details></li>
-              <li><details><summary>Data acquisition hardware</summary><p>I restored NI CompactDAQ communication and investigated Windows and NI Configuration Manager services that affected acquisition.</p></details></li>
-              <li><details><summary>Channel configuration</summary><p>I restored NI MAX settings and checked that sensors mapped to the intended acquisition channels.</p></details></li>
-              <li><details><summary>Windows research application</summary><p>I verified that the restored software could exchange data with the instrumentation. In a separate diagnostic effort, I compared startup processes and configuration parameters to investigate control-software faults.</p></details></li>
+              <li><details open><summary>Instrument and connection</summary><p>I checked for a live reading in the instrument utility so I could test the USB and serial connection independently of the control software.</p></details></li>
+              <li><details><summary>Data acquisition hardware</summary><p>I checked which Windows and NI services the acquisition hardware depended on and restored the CompactDAQ connection.</p></details></li>
+              <li><details><summary>Channel configuration</summary><p>I restored the NI MAX settings and checked that each sensor was assigned to the channel where the research software expected it.</p></details></li>
+              <li><details><summary>Windows research application</summary><p>For the acquisition recovery, I checked that the research application could exchange data with the instruments. My control software investigation documented startup behavior and differences in machine settings for follow-up.</p></details></li>
             </ol>
           </section>
         </div>

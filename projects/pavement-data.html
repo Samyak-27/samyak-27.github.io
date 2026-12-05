@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A Python and Dash workflow for turning high-frequency pavement test recordings into aligned, cycle-level data that researchers can inspect and compare.">
+  <meta name="description" content="How I used Python and Dash to align three displacement traces and process pavement test recordings one load cycle at a time.">
   <title>Pavement fatigue analysis | Samyak Shirbhate</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css">
-  <script src="../site.js" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=20261205">
+  <script src="../site.js?v=20261205" defer></script>
   <script src="../signal-demo.js" defer></script>
 </head>
 <body>
@@ -31,12 +31,12 @@
         <a class="case-back" href="../index.html#work">All projects</a>
         <p class="eyebrow">Research software</p>
         <h1>Pavement fatigue analysis</h1>
-        <p>A Python and Dash workflow for turning high-frequency pavement test recordings into aligned, cycle-level data that researchers can inspect and compare.</p>
+        <p>I built a Python tool that lines up traces from three displacement sensors and summarizes how the pavement responds one load cycle at a time.</p>
         <a class="text-link case-jump" href="#signal-explorer">Try the signal explorer</a>
       </header>
       <figure class="case-visual wrap">
         <img src="../assets/work-pavement.webp" alt="Illustration of three synthetic displacement traces, one for each sensor" width="1200" height="800" fetchpriority="high" decoding="async">
-        <figcaption>Project illustration</figcaption>
+        <figcaption>Illustration showing three synthetic displacement traces over repeated load cycles.</figcaption>
       </figure>
       <div class="case-body wrap">
         <dl class="case-facts">
@@ -55,16 +55,16 @@
         </dl>
         <div class="case-copy">
           <section class="case-section">
-            <h2>The challenge</h2>
-            <p>A pavement fatigue test can record tens of thousands of cycles. Load, actuator, displacement, and temperature readings need to be aligned before researchers can compare how a specimen responds over repeated loading.</p>
+            <h2>Why timing matters</h2>
+            <p>A single test file can contain tens of thousands of cycles with readings for load, actuator motion, displacement, and temperature. To compare the specimen’s response from one cycle to the next, the displacement readings need to line up with the same part of the load cycle.</p>
           </section>
           <section class="case-section">
-            <h2>What I built</h2>
-            <p>I built a Python workflow to align signals, process each cycle, and average displacement measurements from three linear variable differential transformers (LVDTs). I paired it with a Dash interface for uploading multiple files, running the workflow, and visualizing the outputs.</p>
+            <h2>From test files to cycles</h2>
+            <p>The Python code lines up the signals, groups readings by load cycle, and averages the three displacement channels. I built a Dash interface so researchers could upload several files, run the analysis, and look at the resulting plots in one place.</p>
           </section>
           <section class="case-section">
-            <h2>What the workflow delivers</h2>
-            <p>The same processing steps can run across files sampled at 1 kHz, with up to 30,000 test cycles per dataset. The tool produces structured data for post-test analysis and removes the need to align signals and average the three displacement channels by hand.</p>
+            <h2>Reviewing the results</h2>
+            <p>I worked with recordings sampled at 1 kHz and datasets with up to 30,000 cycles. The tool applies the same processing steps to each file and produces structured measurements researchers can use to compare cycles after a test.</p>
           </section>
         </div>
       </div>
@@ -72,7 +72,7 @@
     <section class="wrap signal-section" id="signal-explorer" aria-labelledby="signal-title">
       <div class="section-heading signal-heading">
         <h2 id="signal-title">Compare signal alignment</h2>
-        <p>Three synthetic displacement sensors record the same loading cycles at different times. Align their peaks to see how timing affects the mean trace.</p>
+        <p>Switch from Raw timing to Aligned peaks to see how the average changes when the peaks of three synthetic traces line up.</p>
       </div>
       <noscript><p>The sample chart above shows three example traces. Enable JavaScript to compare the raw and aligned traces.</p></noscript>
       <div class="signal-demo" data-signal-demo hidden>
@@ -98,7 +98,7 @@
           <dl><dt>Peak of mean trace</dt><dd data-signal-peak></dd></dl>
         </div>
         <div class="signal-footer">
-          <p>Synthetic data sampled at 1 kHz. The demo shifts each trace using the first cycle’s peak as a shared reference.</p>
+          <p>The demo samples at 1 kHz and uses the earliest peak in the first cycle to line up the traces.</p>
           <button class="button secondary" type="button" data-signal-export>Download sample CSV</button>
         </div>
       </div>

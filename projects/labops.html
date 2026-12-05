@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An internal service portal that gives laboratory staff one place to report equipment issues, assign work, and preserve repair records.">
+  <meta name="description" content="How I built LabOps for a pavement research lab to report equipment problems, assign repairs, and look up past work.">
   <title>LabOps service portal | Samyak Shirbhate</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css">
-  <script src="../site.js" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=20261205">
+  <script src="../site.js?v=20261205" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -30,12 +30,15 @@
         <a class="case-back" href="../index.html#work">All projects</a>
         <p class="eyebrow">Full-stack software</p>
         <h1>LabOps service portal</h1>
-        <p>An internal service portal that gives laboratory staff one place to report equipment issues, assign work, and preserve repair records.</p>
-        <a class="text-link case-jump" href="https://github.com/Samyak-27/service-request-portal-template">View the public starter on GitHub</a>
+        <p>I built LabOps for the pavement research lab so staff could report equipment problems, assign repairs, and look up what had been fixed before.</p>
+        <div class="case-links">
+          <a href="../demos/service-requests/index.html">Try the browser demo</a>
+          <a href="https://github.com/Samyak-27/service-request-portal-template">View the public starter on GitHub</a>
+        </div>
       </header>
       <figure class="case-visual wrap">
-        <img src="../assets/work-labops.webp" alt="Illustration of a laboratory service dashboard with an interactive floor plan" width="1200" height="800" fetchpriority="high" decoding="async">
-        <figcaption>Project illustration</figcaption>
+        <img src="../assets/work-labops-demo.webp" alt="Service request demo showing three fictional equipment requests" width="1200" height="707" fetchpriority="high" decoding="async">
+        <figcaption>Screenshot of the public starter app with fictional equipment requests.</figcaption>
       </figure>
       <div class="case-body wrap">
         <dl class="case-facts">
@@ -54,16 +57,16 @@
         </dl>
         <div class="case-copy">
           <section class="case-section">
-            <h2>The workflow</h2>
-            <p>A service request begins with enough context for someone else to act on it. In LabOps, staff can describe an issue, identify its location on a facility map, and attach relevant photos or documents. An assignee can track the request and record the repair or resolution.</p>
+            <h2>From problem to repair</h2>
+            <p>When equipment needs attention, the person reporting it can mark the location on a facility map and attach a photo or document. Whoever takes the request can update its status and record what fixed the problem.</p>
           </section>
           <section class="case-section">
-            <h2>What I built</h2>
-            <p>I developed the request, assignment, and repair workflows in React and TypeScript. Supabase Auth handles sign-in, and Cloudflare D1 stores the application records. I added map-based reporting and searchable histories so staff could find earlier requests and their resolutions.</p>
+            <h2>Building the request screens</h2>
+            <p>I built the request, assignment, and repair screens in React and TypeScript. Supabase Auth handles Google sign-in, and Cloudflare D1 stores the request records. I also added private drafts so someone could save a report while gathering the details.</p>
           </section>
           <section class="case-section">
-            <h2>How it evolved</h2>
-            <p>I iterated on the portal with feedback from research staff. The project grew from issue intake into a place to follow work through to completion and refer back to equipment service history.</p>
+            <h2>Finding past work</h2>
+            <p>I expanded the original intake form with feedback from research staff. I added repair records and searchable histories so staff could look up past work on an instrument. The GitHub link above goes to a separate public starter.</p>
           </section>
         </div>
       </div>

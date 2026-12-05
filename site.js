@@ -55,3 +55,23 @@ if (projectFilters) {
 
   projectFilters.hidden = false;
 }
+
+const workshopGallery = document.querySelector('[data-workshop-gallery]');
+
+if (workshopGallery) {
+  const controls = workshopGallery.querySelector('[data-workshop-controls]');
+  const buttons = [...controls.querySelectorAll('[data-workshop-target]')];
+  const views = [...workshopGallery.querySelectorAll('[data-workshop-view]')];
+  const status = controls.querySelector('[data-workshop-status]');
+
+  controls.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-workshop-target]');
+    if (!button || button.getAttribute('aria-pressed') === 'true') return;
+
+    for (const view of views) view.hidden = view.dataset.workshopView !== button.dataset.workshopTarget;
+    for (const candidate of buttons) candidate.setAttribute('aria-pressed', String(candidate === button));
+    status.textContent = `${button.textContent.trim()} selected.`;
+  });
+
+  controls.hidden = false;
+}

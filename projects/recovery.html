@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A portable Windows backup and recovery lab that verified synthetic data acquisition records across three simulated interruptions.">
+  <meta name="description" content="How I built an offline Windows backup kit and checked the recovery of synthetic test records after three interruptions.">
   <title>Windows backup &amp; recovery lab | Samyak Shirbhate</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../styles.css">
-  <script src="../site.js" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=20261205">
+  <script src="../site.js?v=20261205" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -30,11 +30,11 @@
         <a class="case-back" href="../index.html#work">All projects</a>
         <p class="eyebrow">Systems engineering</p>
         <h1>Windows backup &amp; recovery lab</h1>
-        <p>An offline backup toolkit and a portable Windows test environment for checking how recorded data survives interruptions.</p>
+        <p>I built an offline backup kit and a portable Windows setup to see which test records I could recover after recording was interrupted.</p>
       </header>
       <figure class="case-visual wrap">
         <img src="../assets/work-recovery.webp" alt="Illustration of research computing hardware and a data acquisition chassis" width="1200" height="800" fetchpriority="high" decoding="async">
-        <figcaption>Project illustration</figcaption>
+        <figcaption>Illustration of a research computer and a data acquisition chassis.</figcaption>
       </figure>
       <div class="case-body wrap">
         <dl class="case-facts">
@@ -53,16 +53,16 @@
         </dl>
         <div class="case-copy">
           <section class="case-section">
-            <h2>Building a portable test environment</h2>
-            <p>I configured a Windows 11 virtual machine in UTM with separate system and data disks. I also built an offline backup toolkit with disk inventory, destination-drive checks, and logs so an operator could verify which drive was being backed up and where the copy would go.</p>
+            <h2>Setting up the test lab</h2>
+            <p>I set up Windows 11 in UTM with one virtual disk for the system and another for the data. I built an offline PowerShell backup kit that lists the disks, checks the destination drive, and logs the run so an operator can review the backup afterward.</p>
           </section>
           <section class="case-section">
-            <h2>Checking the recovered data</h2>
-            <p>I used a synthetic data acquisition program to write sequentially numbered test records, then interrupted recording and checked the recovered files. All three runs passed the sequence checks for missing records and SHA-256 verification for file integrity.</p>
+            <h2>What came back after an interruption</h2>
+            <p>I interrupted three runs of a test program that wrote numbered synthetic records. After recovering the files, I looked for gaps in the record numbers and checked file integrity with SHA-256. All three runs passed both checks.</p>
           </section>
           <section class="case-section">
-            <h2>Documenting the procedure</h2>
-            <p>I drafted separate procedures for system-drive recovery and GNU ddrescue, including drive-identification checks, training checklists, and supervisor review. The recovery results above come from the virtual test environment and its synthetic records.</p>
+            <h2>Writing down the procedure</h2>
+            <p>I drafted one procedure for system-drive failures and another for GNU ddrescue. I included steps for identifying the drives, a training checklist, and steps for supervisor review.</p>
           </section>
         </div>
       </div>
